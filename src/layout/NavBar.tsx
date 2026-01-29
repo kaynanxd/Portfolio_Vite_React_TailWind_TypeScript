@@ -8,9 +8,6 @@ const navLinks = [
     { href: "#testimonials", label: "Testimonials"},
 ]
 
-const contactLink = navLinks[navLinks.length - 1];
-
-
 export const Navbar = () => {
     const [isMobileMenuOpen,setIsMobileMenuOpen] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
