@@ -52,28 +52,36 @@ export const Hero = () => {
         
 
 
-        {/*content*/}
-        <div className="container mx-auto px-6 relative z-10">
-        <div className="grid lg:grid-cols-2 items-center w-full mt-40 gap-15">
-            {/*Texts*/}
-            <div className="animate-fade-in px-10 ">
-            <RevealOnScroll delay={200}>
-
-                <div className="inline-flex bg-muted/40 text-primary rounded-full p-2 mb-10 border border-white/5">
-                    <span>• Software Engineer • React Specialist</span>
+        {/* Content */}
+        <div className="container mx-auto px-6 pt-32 pb-20 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-12 items-center">
+            {/* Left Column - Text Content */}
+            <RevealOnScroll delay={100}>
+            <div className="space-y-8">
+                <div className="animate-fade-in">
+                
+                <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass text-sm text-primary border border-white/5">
+                    <span className="w-2 h-2 bg-primary rounded-full animate-pulse" />
+                    Software Engineer • React Specialist
+                </span>
                 </div>
-                <div className="text-6xl font-medium mb-10">
-                    <span>
-                        Crafting <span className="text-primary glow-text">digital</span>
+
+                {/* Headline */}
+                <div className="space-y-4">
+                <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold leading-tight animate-fade-in animation-delay-100">
+                    Crafting <span className="text-primary glow-text">digital</span>
+                    <br />
+                    experiences with
+                    <br />
+                    <span className="font-serif italic font-normal text-white">
+                    precision.
                     </span>
-                    <span><br />experiences with </span>
-                    <span className="font-serif italic"><br />precision</span>
-                </div>
-
-                <div className="text-white/40 mb-10">
-                    <span>Hi, im kaynan - a software engineer specializing in 
-                        react next js typescript i build scalable perfgomane
-                        web applicaitions that users love</span>
+                </h1>
+                <p className="text-lg text-muted-foreground max-w-lg animate-fade-in animation-delay-200">
+                    Hi, I'm Pedro Machado — a software engineer specializing in
+                    React, Next.js, and TypeScript. I build scalable, performant web
+                    applications that users love.
+                </p>
                 </div>
 
                 <div className="flex items-center gap-5 mb-10">
@@ -95,8 +103,8 @@ export const Hero = () => {
                             <a key={idx} href={social.href} className="text-white/80 p-2 rounded-full glass hover:bg-primary/20 hover:scale-115 transition-all">{<social.icon />}</a>
                         ))}
                 </div>
-            </RevealOnScroll>
             </div>
+            </RevealOnScroll>
 
 
 
@@ -126,35 +134,45 @@ export const Hero = () => {
             {/*skills*/}
         </div>
     
-        <div className="mt-20 animate-fade-in ">
-            <RevealOnScroll delay={600}>
-            <p className="text-sm text-muted-foreground mb-6 text-center">Tecnologhies i work</p>
-            <div className="relative overflow-hidden">
-                <div className="flex animate-marquee">
-                    {[...skills, ...skills].map((skill,idx)=>(
-                        <div key={idx} className="shrink-0 px-8 py-4">
-                            <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">{skill}</span>
-                        </div>
-
-                    ))}
+        {/* Skills Section */}
+        <div className="mt-20 animate-fade-in animation-delay-600">
+          <p className="text-sm text-muted-foreground mb-6 text-center">
+            Technologies I work with
+          </p>
+          <div className="relative overflow-hidden">
+            <div
+              className="absolute left-0 top-0 bottom-0 w-32
+             bg-gradient-to-r from-background to-transparent z-10"
+            />
+            <div
+              className="absolute right-0 top-0 bottom-0 w-32
+             bg-gradient-to-l from-background to-transparent z-10"
+            />
+            <div className="flex animate-marquee">
+              {[...skills, ...skills].map((skill, idx) => (
+                <div key={idx} className="flex-shrink-0 px-8 py-4">
+                  <span className="text-xl font-semibold text-muted-foreground/50 hover:text-muted-foreground transition-colors">
+                    {skill}
+                  </span>
                 </div>
+              ))}
             </div>
-            </RevealOnScroll>
+          </div>
         </div>
+      </div>
                     
-        <div
-            className="absolute left-1/2
-        animate-fade-in animation-delay-800 m"
+      <div
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 
+      animate-fade-in animation-delay-800"
+      >
+        <a
+          href="#about"
+          className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
         >
-            <a
-            href="#about"
-            className="flex flex-col items-center gap-2 text-muted-foreground hover:text-primary transition-colors group"
-            >
-            <span className="text-xs uppercase tracking-wider">Scroll</span>
-            <ChevronDown className="w-6 h-6 animate-bounce" />
-            </a>
-        </div>
-    </div>   
+          <span className="text-xs uppercase tracking-wider">Scroll</span>
+          <ChevronDown className="w-6 h-6 animate-bounce" />
+        </a>
+      </div>
 
     </section>
 }
