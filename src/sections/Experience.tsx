@@ -1,3 +1,5 @@
+import { RevealOnScroll } from "@/layout/RevealOnScroll";
+
 const experiences = [
   {
     period: "2022 — Present",
@@ -40,13 +42,16 @@ const experiences = [
 export const Experience = () => {
   return (
     <section id="experience" className="py-32 relative overflow-hidden">
+      
       <div
         className="absolute top-1/2 left-1/4 w-96
        h-96 bg-primary/5 rounded-full blur-3xl -translate-y-1/2"
       />
 
+      
       <div className="container mx-auto px-6 relative z-10">
         {/* Section Header */}
+        <RevealOnScroll delay={100}>
         <div className="max-w-3xl mb-16">
           <span
             className="text-primary text-sm
@@ -74,6 +79,7 @@ export const Experience = () => {
             senior engineer leading teams and building products at scale.
           </p>
         </div>
+        </RevealOnScroll>
 
         {/* Timeline */}
         <div className="relative">
@@ -82,6 +88,7 @@ export const Experience = () => {
           {/* Experience Items */}
           <div className="space-y-12">
             {experiences.map((exp, idx) => (
+              <RevealOnScroll delay={200+(idx*30)}>
               <div
                 key={idx}
                 className="relative grid md:grid-cols-2 gap-8 animate-fade-in"
@@ -103,7 +110,7 @@ export const Experience = () => {
                   }`}
                 >
                   <div
-                    className={`glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500`}
+                    className={`glass p-6 rounded-2xl border border-primary/30 hover:border-primary/50 transition-all duration-500 hover:-translate-y-2 `}
                   >
                     <span className="text-sm text-primary font-medium">
                       {exp.period}
@@ -130,7 +137,7 @@ export const Experience = () => {
                   </div>
                 </div>
               </div>
-            ))}
+            </RevealOnScroll>))}
           </div>
         </div>
       </div>

@@ -1,5 +1,7 @@
 import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 import { useState } from "react";
+import { RevealOnScroll } from "@/layout/RevealOnScroll";
+
 
 const testimonials = [
   {
@@ -50,6 +52,7 @@ export const Testimonials = () => {
 
 
     return <section id="testimonials" className="py-32 relative overflow-hidden">
+        <RevealOnScroll>
         <div className="absolute top-1/2 left-1/2
        w-[800px] h-[800px] bg-primary/5
         rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2"
@@ -110,6 +113,6 @@ export const Testimonials = () => {
         </div>
       </div>
 
-
+    </RevealOnScroll>
     </section>
 }

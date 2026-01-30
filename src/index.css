@@ -106,6 +106,21 @@
     }
   }
 
+  @keyframes animated-border {
+    0% {
+      stroke-dashoffset: 400;
+    }
+    100% {
+      stroke-dashoffset: -550;
+    }
+  }
+
+  .animation-delay-100 { animation-delay: 100ms; }
+  .animation-delay-200 { animation-delay: 200ms; }
+  .animation-delay-300 { animation-delay: 300ms; }
+  .animation-delay-500 { animation-delay: 500ms; }
+  .animation-delay-800 { animation-delay: 800ms; }
+
   .glow-text {
     text-shadow: 0 0 30px
       color-mix(in srgb, var(--color-primary) 50%, transparent);
@@ -134,4 +149,34 @@
         color-mix(in srgb, var(--color-primary) 35%, transparent),
       0 0 80px color-mix(in srgb, var(--color-primary) 25%, transparent);
   }
+  .reveal {
+      opacity: 0;
+      filter: blur(10px);
+      transition: all 0.8s cubic-bezier(0.17, 0.55, 0.55, 1);
+      will-change: transform, opacity;
+    }
+
+
+    .reveal.from-left { transform: translateX(-50px); }
+    .reveal.from-right { transform: translateX(50px); }
+    .reveal:not(.from-left):not(.from-right) { transform: translateY(30px); }
+
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translate(0, 0) !important;
+      filter: blur(0);
+    }
+  
+  .group:hover .animated-border-path {
+    animation: animated-border 1.5s linear infinite;
+  }
+
+
+  .animated-border:hover {
+    background-color: color-mix(in srgb, var(--color-primary) 15%, transparent);
+    backdrop-filter: blur(16px);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--color-primary) 20%, transparent);
+  }
+
 }

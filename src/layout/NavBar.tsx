@@ -23,8 +23,8 @@ export const Navbar = () => {
   }, []);
     
     return (
-        <header className={`fixed top-0 left-0 right-0  backdrop-blur-2xl z-50 ${isScrolled?"glass-strong" : "bg-transparent "}`}>
-
+        <header className={`fixed top-0 left-0 right-0 transition-all duration-500 backdrop-blur-2xl z-50 ${isScrolled?"glass-strong" : "bg-transparent  py-5"}`}>
+            <div className="container mx-auto px-6 relative z-10">
             <div className="flex items-center justify-between px-10 p-3" >
                 {/*Desktop Title */}
                 <a href="#" className="text-xl font-bold hover:text-primary">
@@ -32,7 +32,7 @@ export const Navbar = () => {
                 </a>
 
                 {/*Desktop Nav */}
-                <div className={`hidden md:flex items-center justify-center gap-4 py-1 px-2 rounded-2xl text-muted-foreground ${isScrolled?"glass2" : "glass"}`}>
+                <div className={`hidden md:flex items-center border border-white/5 justify-center gap-4 py-1 px-2 rounded-2xl text-muted-foreground ${isScrolled?"glass2" : "glass"}`}>
                     {navLinks.map((link, index)=>(
                         <a href={link.href} key={index} className="text-muted-foreground hover:text-foreground rounded-full py-2 px-4 hover:bg-surface">
                             {link.label}
@@ -71,7 +71,7 @@ export const Navbar = () => {
 
 
             </div> )}
-
+        </div>
         </header>
     );
 };

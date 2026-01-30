@@ -1,4 +1,5 @@
 import { Code2, Lightbulb, Rocket, Users } from "lucide-react";
+import { RevealOnScroll } from "@/layout/RevealOnScroll";
 
 const highlights = [
   {
@@ -28,9 +29,11 @@ const highlights = [
 
 export const About = () => {
     return <section id="about">
-        <div className="grid lg:grid-cols-2 items-center w-full p-20 gap-15 animate-fade-in">
+        <div className="container mx-auto px-6 relative z-10">
+        <div className="grid lg:grid-cols-2 items-center w-full py-20 gap-15 animate-fade-in">
             {/* textos esquerda */}
             <div>
+              <RevealOnScroll delay={100}>
                 <div className="text-primary">
                     ABOUT ME
                 </div>
@@ -61,21 +64,21 @@ export const About = () => {
                 </div>
 
 
-                <div className="mt-8 mb-8 glass p-4 rounded-2xl glow-border animate-fade-in">
+                <div className="mt-8 mb-8 glass p-4 rounded-2xl glow-border animate-fade-in hover:-translate-y-1 border border-transparent hover:border-primary/30 transition-all">
                 "My mission is to create digital experiences that are not just
                 functional, but truly delightful — products that users love to
                 use and developers love to maintain."
                 </div>
+                </RevealOnScroll>
             </div>
             {/* grid cards */}
-            <div className="grid sm:grid-cols-2 gap-6">
-                {highlights.map((item, idx) => (
+        <div className="grid sm:grid-cols-2 gap-6">
+          {highlights.map((item, idx) => (
+            <RevealOnScroll key={idx} delay={250 + (idx * 100)}>
               <div
-                key={idx}
-                className="glass p-6 rounded-2xl animate-fade-in"
-                style={{ animationDelay: `${(idx + 1) * 100}ms` }}
+                className="glass p-6 rounded-2xl h-full hover:-translate-y-1 border border-transparent hover:border-primary/30 transition-all"
               >
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 hover:bg-primary/20">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4">
                   <item.icon className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-lg font-semibold mb-2">{item.title}</h3>
@@ -83,9 +86,10 @@ export const About = () => {
                   {item.description}
                 </p>
               </div>
-            ))}
-            </div>
+            </RevealOnScroll>
+          ))}
         </div>
-
+        </div>
+    </div>                 
     </section>
 }

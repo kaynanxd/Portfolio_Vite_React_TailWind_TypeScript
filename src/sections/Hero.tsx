@@ -1,6 +1,8 @@
 import heroBg from "@/assets/hero-bg.jpg";
 import foto from "@/assets/perfil.png";
 import { ChevronDown } from "lucide-react";
+import { RevealOnScroll } from "@/layout/RevealOnScroll";
+import { AnimatedBorderButton } from "@/components/AnimatedBorderButton";
 
 import { ArrowRight, Download, Github,Twitter,Linkedin} from "lucide-react";
 
@@ -27,9 +29,10 @@ const skills = [
 
 export const Hero = () => {
     return <section className="relative min-h-screen overflow-hidden ">
+
         <div className="absolute inset-0">
             <img src={heroBg} alt="Hero image" className="w-full h-full object-cover opacity-40"/>
-        </div>
+        </div> 
         <div className="absolute inset-0 bg-gradient-to-b from-background/20 via-background/80 to-background">
 
         </div>
@@ -46,17 +49,18 @@ export const Hero = () => {
                      />
             ))}
         </div>
+        
 
 
         {/*content*/}
-        <div className="mx-20"> 
+        <div className="container mx-auto px-6 relative z-10">
         <div className="grid lg:grid-cols-2 items-center w-full mt-40 gap-15">
             {/*Texts*/}
             <div className="animate-fade-in px-10 ">
+            <RevealOnScroll delay={200}>
 
-
-                <div className="inline-flex bg-muted/40 text-primary rounded-full p-2 mb-10">
-                    <span>* Software Engineer * React Specialist</span>
+                <div className="inline-flex bg-muted/40 text-primary rounded-full p-2 mb-10 border border-white/5">
+                    <span>• Software Engineer • React Specialist</span>
                 </div>
                 <div className="text-6xl font-medium mb-10">
                     <span>
@@ -73,8 +77,11 @@ export const Hero = () => {
                 </div>
 
                 <div className="flex items-center gap-5 mb-10">
-                    <button className="flex items-center px-5 bg-primary/80 rounded-full p-3 hover:bg-primary hover:scale-110 transition-all shadow-primary shadow-lg/30">Contact me <ArrowRight /> </button>
-                    <button className="flex items-center px-5 bg-muted/60 rounded-full p-3 hover:bg-muted hover:scale-110 transition-all"><Download /> Download Cv</button>
+                    <button className="flex items-center px-8 p-5 bg-primary/80 rounded-full p-3 hover:bg-primary hover:scale-110 transition-all shadow-primary shadow-lg/30">Contact me <ArrowRight /> </button>
+                    <AnimatedBorderButton>
+                        <Download className="w-5 h-5" />
+                        Download CV
+                    </AnimatedBorderButton>
                 </div>
 
                 <div className="text-white/40 flex items-center gap-4 animate-fade-in">
@@ -88,13 +95,15 @@ export const Hero = () => {
                             <a key={idx} href={social.href} className="text-white/80 p-2 rounded-full glass hover:bg-primary/20 hover:scale-115 transition-all">{<social.icon />}</a>
                         ))}
                 </div>
-
+            </RevealOnScroll>
             </div>
 
 
 
             {/*photo*/}
+            <RevealOnScroll delay={400}>
             <div className="animate-fade-in relative max-w-md mx-auto bg-primary/10 p-3 rounded-3xl glow-border">
+            
                 <div className="absolute inset-0 
                 rounded-3xl bg-gradient-to-br 
                 from-primary/30 via-transparent 
@@ -110,13 +119,15 @@ export const Hero = () => {
                     <div className="items-center absolute -top-4 left-4 glass rounded-xl px-4 py-3 animate-float">
                     <div className="text-2xl text-primary ">5+</div><div>Years Exp</div>
                 </div>
-
+            
             </div>
+            </RevealOnScroll>
             
             {/*skills*/}
         </div>
     
         <div className="mt-20 animate-fade-in ">
+            <RevealOnScroll delay={600}>
             <p className="text-sm text-muted-foreground mb-6 text-center">Tecnologhies i work</p>
             <div className="relative overflow-hidden">
                 <div className="flex animate-marquee">
@@ -128,6 +139,7 @@ export const Hero = () => {
                     ))}
                 </div>
             </div>
+            </RevealOnScroll>
         </div>
                     
         <div
